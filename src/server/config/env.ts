@@ -1,14 +1,14 @@
 import "server-only";
 import { z } from "zod";
 
-const modeSchema = z.enum(["demo", "live"]).default("demo");
+import { databaseMode } from "./database";
 const liveSchema = z.object({
   OPENROUTER_API_KEY: z.string().trim().min(1),
   OPENROUTER_MODEL: z.string().trim().min(1),
 });
 
 export function readConfig(env: Record<string, string | undefined> = process.env) {
-  const mode = modeSchema.safeParse(env.APP_MODE);
+  const mode = databaseMode.safeParse(env.APP_MODE);
   if (!mode.success) throw new Error("APP_MODE должен быть demo или live.");
   if (mode.data === "demo") return { mode: mode.data };
   const credentials = liveSchema.safeParse(env);

@@ -1,0 +1,176 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Source {
+  id               String        @id @default(cuid())
+  type             String        @unique
+  enabled          Boolean       @default(true)
+  config           Json          @default("{}")
+  lastSuccessfulAt DateTime?
+  cursor           String?
+  runs             SourceRun[]
+  publications     Publication[]
+}
+
+model Publication {
+  id           String               @id @default(cuid())
+  sourceType   String
+  source       Source               @relation(fields: [sourceType], references: [type])
+  externalId   String
+  originalUrl  String
+  canonicalUrl String
+  title        String
+  author       String?
+  publishedAt  DateTime?
+  collectedAt  DateTime
+  content      String?
+  availability String
+  contentHash  String
+  origin       String
+  metadata     Json                 @default("{}")
+  comments     PublicationComment[]
+  topics       TopicPublication[]
+
+  @@unique([sourceType, externalId, origin])
+  @@index([canonicalUrl])
+  @@index([contentHash])
+  @@index([collectedAt])
+}
+
+model PublicationComment {
+  id            String      @id @default(cuid())
+  publicationId String
+  publication   Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  externalId    String
+  url           String
+  author        String?
+  text          String
+  publishedAt   DateTime?
+  collectedAt   DateTime
+  contentHash   String
+
+  @@unique([publicationId, externalId])
+  @@index([collectedAt])
+}
+
+model ExcludedAccount {
+  id                        String  @id @default(cuid())
+  platform                  String
+  normalizedAccountOrDomain String
+  type                      String
+  reason                    String
+  enabled                   Boolean @default(true)
+
+  @@unique([platform, type, normalizedAccountOrDomain])
+}
+
+model CollectionRun {
+  id           String      @id @default(cuid())
+  mode         String
+  trigger      String
+  status       String
+  stage        String?
+  ownerToken   String?
+  requestedAt  DateTime    @default(now())
+  startedAt    DateTime?
+  heartbeatAt  DateTime?
+  endedAt      DateTime?
+  counters     Json        @default("{}")
+  errorCode    String?
+  errorMessage String?
+  sources      SourceRun[]
+  digests      Digest[]
+
+  @@index([mode, status, requestedAt])
+}
+
+model SourceRun {
+  id            String        @id @default(cuid())
+  runId         String
+  run           CollectionRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  sourceId      String
+  source        Source        @relation(fields: [sourceId], references: [id])
+  status        String
+  fetchedCount  Int           @default(0)
+  acceptedCount Int           @default(0)
+  errorCode     String?
+  errorMessage  String?
+  startedAt     DateTime?
+  finishedAt    DateTime?
+
+  @@unique([runId, sourceId])
+  @@index([sourceId, finishedAt])
+}
+
+model Analysis {
+  id            String   @id @default(cuid())
+  fingerprint   String
+  model         String
+  promptVersion String
+  inputHash     String
+  result        Json?
+  status        String
+  createdAt     DateTime @default(now())
+
+  @@unique([inputHash, promptVersion, model])
+  @@index([fingerprint])
+}
+
+model Digest {
+  id        String        @id @default(cuid())
+  dateKey   String
+  timezone  String
+  mode      String
+  status    String
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  runId     String
+  run       CollectionRun @relation(fields: [runId], references: [id])
+  topics    Topic[]
+
+  @@unique([dateKey, mode])
+  @@index([runId])
+}
+
+model Topic {
+  id           String             @id @default(cuid())
+  digestId     String
+  digest       Digest             @relation(fields: [digestId], references: [id], onDelete: Cascade)
+  titleRu      String
+  summaryRu    String
+  category     String
+  novelty      String
+  viewpoints   Json
+  claims       Json
+  limitations  Json
+  fingerprint  String
+  publications TopicPublication[]
+
+  @@unique([digestId, fingerprint])
+}
+
+model TopicPublication {
+  topicId       String
+  topic         Topic       @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  publicationId String
+  publication   Publication @relation(fields: [publicationId], references: [id])
+  evidence      Json        @default("[]")
+
+  @@id([topicId, publicationId])
+  @@index([publicationId])
+}
+
+model AppSettings {
+  id            Int    @id @default(1)
+  timezone      String
+  dailyTime     String
+  searchQueries Json
+  lookback      Int
+  maxItems      Int
+}

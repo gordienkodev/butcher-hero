@@ -1,0 +1,164 @@
+{
+  "mode": "demo",
+  "synthetic": true,
+  "savedAt": "2026-12-17T08:00:00Z",
+  "attribution": "Синтетические сценарии Butcher Intel. Время условное. Реальных публикаций нет.",
+  "failures": [
+    {
+      "id": "source-failure",
+      "source": "reddit",
+      "code": "TIMEOUT"
+    },
+    {
+      "id": "ai-quota",
+      "source": "ai",
+      "code": "QUOTA_EXCEEDED"
+    }
+  ],
+  "publications": [
+    {
+      "id": "official",
+      "source": "twitter",
+      "kind": "news",
+      "author": "studio",
+      "url": "https://twitter.example.invalid/official",
+      "title": "Butcher Hero: изменение щитов в Башне",
+      "content": "После обновления щит восстанавливается между этажами Башни.",
+      "availability": "full",
+      "publishedAt": "2026-12-17T06:10:00Z",
+      "comments": []
+    },
+    {
+      "id": "mirror",
+      "source": "web",
+      "kind": "news",
+      "author": "mirror",
+      "url": "https://web.example.invalid/mirror",
+      "title": "Butcher Hero: изменение щитов в Башне",
+      "content": "После обновления щит восстанавливается между этажами Башни.",
+      "availability": "full",
+      "publishedAt": "2026-12-17T06:11:00Z",
+      "comments": []
+    },
+    {
+      "id": "repost",
+      "source": "twitter",
+      "kind": "news",
+      "author": "reader",
+      "url": "https://twitter.example.invalid/repost",
+      "title": "Butcher Hero: изменение щитов в Башне",
+      "content": "После обновления щит восстанавливается между этажами Башни.",
+      "availability": "full",
+      "publishedAt": "2026-12-17T06:12:00Z",
+      "ref": "official",
+      "comments": []
+    },
+    {
+      "id": "review",
+      "source": "web",
+      "kind": "review",
+      "author": "tester",
+      "url": "https://web.example.invalid/review",
+      "title": "Butcher Hero: стоит ли брать щит после обновления?",
+      "content": "Сравнил два забега в Башне. После обновления щит помогает на первых этажах, но против босса полезнее ускорение.",
+      "availability": "full",
+      "publishedAt": "2026-12-17T06:13:00Z",
+      "ref": "official",
+      "comments": []
+    },
+    {
+      "id": "duplicate",
+      "source": "web",
+      "kind": "review",
+      "author": "tester",
+      "url": "https://web.example.invalid/duplicate",
+      "title": "Butcher Hero: стоит ли брать щит после обновления?",
+      "content": "Сравнил два забега в Башне. После обновления щит помогает на первых этажах, но против босса полезнее ускорение.",
+      "availability": "full",
+      "publishedAt": "2026-12-17T06:14:00Z",
+      "ref": "review",
+      "comments": []
+    },
+    {
+      "id": "namesake",
+      "source": "web",
+      "kind": "article",
+      "author": "tabletop",
+      "url": "https://web.example.invalid/namesake",
+      "title": "Butcher Hero: настольная игра",
+      "content": "В карточной игре с таким же названием игроки собирают колоду рецептов.",
+      "availability": "full",
+      "publishedAt": "2026-12-17T06:15:00Z",
+      "comments": []
+    },
+    {
+      "id": "old-thread",
+      "source": "reddit",
+      "kind": "discussion",
+      "author": "runner",
+      "url": "https://reddit.example.invalid/old-thread",
+      "title": "Butcher Hero: как пройти Башню?",
+      "content": "Считаю, что для Башни нужна прокачка щита.",
+      "availability": "full",
+      "publishedAt": "2026-11-01T08:00:00Z",
+      "comments": [
+        {
+          "id": "new-argument",
+          "author": "tester",
+          "text": "С тем же уровнем щита я прошёл босса только после смены сборки на скорость.",
+          "publishedAt": "2026-12-17T07:00:00Z"
+        },
+        {
+          "id": "repeat",
+          "author": "runner",
+          "text": "Считаю, что для Башни нужна прокачка щита.",
+          "publishedAt": "2026-12-17T07:10:00Z"
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "source": "youtube",
+      "kind": "video",
+      "author": "player",
+      "url": "https://youtube.example.invalid/video",
+      "title": "Butcher Hero: прохождение Башни",
+      "content": null,
+      "availability": "title-only",
+      "publishedAt": "2026-12-17T06:17:00Z",
+      "comments": []
+    },
+    {
+      "id": "guide",
+      "source": "web",
+      "kind": "guide",
+      "author": "helper",
+      "url": "https://web.example.invalid/guide",
+      "title": "Butcher Hero: выбор сборки",
+      "content": "Перед боссом в Башне попробуйте заменить щит на ускорение.",
+      "availability": "full",
+      "publishedAt": "2026-12-17T06:18:00Z",
+      "comments": []
+    },
+    {
+      "id": "reaction",
+      "source": "twitter",
+      "kind": "discussion",
+      "author": "runner",
+      "url": "https://twitter.example.invalid/reaction",
+      "title": "Butcher Hero: щит или скорость?",
+      "content": "Щит полезнее ускорения, если нужно дойти до босса.",
+      "availability": "full",
+      "publishedAt": "2026-12-17T06:19:00Z",
+      "ref": "official",
+      "comments": [
+        {
+          "id": "bug",
+          "author": "tester",
+          "text": "У меня щит после перехода не восстановился. Возможно, ошибка.",
+          "publishedAt": "2026-12-17T07:05:00Z"
+        }
+      ]
+    }
+  ]
+}
