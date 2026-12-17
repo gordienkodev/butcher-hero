@@ -1,0 +1,15 @@
+# Источники и ИИ
+
+## Состояние на 17.12.2026
+
+Серверная фабрика `createCollectors(mode, env)` в `src/server/collectors/runtime.ts` возвращает четыре независимых адаптера. В demo все используют [manifest](fixtures/manifest.json) без сети. Это 10 синтетических публикаций и 3 комментария, не архив реальных сообщений. Для воспроизведения взять запрос Butcher Hero и окно 17.12.2026 с 00:00 до 08:00 UTC, lookback 60 дней. 17.12.2026 в чистой базе demo все четыре источника вернули success. [Результаты по площадкам](DEMO_DIGEST.md). Сбой Reddit можно воспроизвести через `fixtureCollector("reddit", true)`.
+
+В live настройки передаются только на сервере. Отсутствие настройки даёт NOT_CONFIGURED без подстановки демоданных. Доступ к аккаунтам и реальная квота неизвестны.
+
+| Канал | Условия live | Проверка и границы покрытия |
+|---|---|---|
+| Reddit | [Data API](https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki), разрешённый OAuth, REDDIT_ACCESS_TOKEN и REDDIT_USER_AGENT | Live не проверен. Выполнены тесты с имитацией HTTP. Поиск по каждому варианту, повторный запрос комментариев найденных постов за lookback. Ветки вне выдачи могут быть пропущены. Узлы more отмечают неполноту. Автообновления токена нет. До хранения реальных данных определить порядок удаления текста и сведений об авторах. |
+| X | [Recent Search](https://docs.x.com/x-api/posts/search/introduction), X_BEARER_TOKEN и [доступный бюджет](https://docs.x.com/x-api/getting-started/pricing) | Live не проверен. Выполнены тесты с имитацией HTTP. До семи дней, более раннее окно отмечается как неполное или недоступное. Ответы представлены отдельными постами со ссылкой на ветку. Ответы без поисковых слов могут не попасть в результат. |
+| YouTube | Data API v3, YOUTUBE_API_KEY, [поиск](https://developers.google.com/youtube/v3/docs/search/list) и [комментарии](https://developers.google.com/youtube/v3/docs/commentThreads/list) | Live не проверен. Выполнены тесты с имитацией HTTP. Заголовок, описание из поиска и комментарии верхнего уровня. Вложенные ответы не загружаются. [Субтитры](https://developers.google.com/youtube/v3/docs/captions/download) не запрашиваются. Описание всегда partial, без него title-only. |
+| Сайты и блоги | WEB_FEEDS — до 20 разрешённых HTTPS RSS/Atom через запятую, без ключей. Поиск подстрок в заголовке и анонсе без списка авторов. | Live 17.12.2026, [GamingOnLinux](https://www.gamingonlinux.com/article_rss.php), Butcher Hero и ButcherHero, 10.12 00:00 ≤ t < 17.12 00:00 UTC. Успешный разбор одной ленты, 0 совпадений. История ограничена текущей лентой. Извлечение article/main проверено только на синтетическом HTML. Статьи только с того же origin. |
+| ИИ | [OpenRouter](https://openrouter.ai/docs/api/reference/limits) — [реализованный клиент](src/server/ai/openrouter.ts). Нужны серверный ключ и модель с JSON. Для бесплатного варианта ищите `:free`. | Live не проверен. HTTP, повторы и проверка JSON протестированы на имитации. Доступность, качество и фактическая квота модели неизвестны. Mock используется только для демо и тестов. |

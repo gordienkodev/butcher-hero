@@ -1,1 +1,9 @@
 .husky/* text eol=lf
+
+# Keep Oxfmt inputs consistent on Windows checkouts.
+*.ts text eol=lf
+*.tsx text eol=lf
+*.mts text eol=lf
+*.mjs text eol=lf
+*.css text eol=lf
+*.json text eol=lf
