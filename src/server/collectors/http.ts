@@ -1,5 +1,5 @@
 import { lookup } from "node:dns";
-import { get } from "node:https";
+import { request as httpsRequest } from "node:https";
 import { isIP } from "node:net";
 import { setTimeout as delay } from "node:timers/promises";
 import ipaddr from "ipaddr.js";
@@ -26,14 +26,16 @@ export type Transport = (
   url: URL,
   headers: Headers,
   signal: AbortSignal,
+  payload?: string,
 ) => Promise<{ status: number; body: string; retryAfter?: string }>;
 
-export const request: Transport = (url, headers, signal) =>
+export const request: Transport = (url, headers, signal, payload) =>
   new Promise((resolve, reject) => {
-    const req = get(
+    const req = httpsRequest(
       allowedUrl(url),
       {
         headers,
+        method: payload === undefined ? "GET" : "POST",
         signal,
         agent: false,
         family: 4,
@@ -65,6 +67,7 @@ export const request: Transport = (url, headers, signal) =>
       },
     );
     req.on("error", reject);
+    req.end(payload);
   });
 
 export function http(

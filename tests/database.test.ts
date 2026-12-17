@@ -1,9 +1,9 @@
-import { execFileSync } from "node:child_process";
+import { setup } from "./setup-db";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "vitest";
-import { databasePath, type DatabaseMode } from "../src/server/config/database";
+import { databasePath } from "../src/server/config/database";
 import { fixturePublication } from "../src/server/collectors/fixtures";
 import { filterAndSave, setExclusion } from "../src/server/filters";
 import type { Publication } from "../src/server/collectors/types";
@@ -11,15 +11,6 @@ import { loadFixtures } from "../src/server/fixtures/loader";
 import { mockAnalysis } from "../src/server/fixtures/mock-ai";
 import { seedDemo } from "../src/server/fixtures/seed";
 import { connectDatabase } from "../src/server/repositories/client";
-
-function setup(mode: DatabaseMode, directory: string) {
-  const env = { ...process.env, APP_MODE: mode, DB_DIRECTORY: directory };
-  execFileSync(process.execPath, ["--import", "tsx", "scripts/prepare-db.ts"], { env });
-  execFileSync(process.execPath, ["node_modules/prisma/build/index.js", "migrate", "deploy"], {
-    env,
-    stdio: "pipe",
-  });
-}
 
 test("миграции, повторный seed, перезапуск, изоляция live и откат", async () => {
   const directory = await mkdtemp(join(tmpdir(), "butcher test-"));

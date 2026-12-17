@@ -1,0 +1,4 @@
+CREATE TABLE "AIRequestBudget" (
+  "day" TEXT NOT NULL PRIMARY KEY,
+  "used" INTEGER NOT NULL
+);

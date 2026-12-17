@@ -118,6 +118,11 @@ model SourceRun {
   @@index([sourceId, finishedAt])
 }
 
+model AIRequestBudget {
+  day  String @id
+  used Int
+}
+
 model Analysis {
   id            String   @id @default(cuid())
   fingerprint   String
