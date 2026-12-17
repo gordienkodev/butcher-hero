@@ -213,12 +213,14 @@ h3 {
   border-top: 2px solid var(--accent);
 }
 .compact {
+  padding: 20px;
   background: #211728;
   border: 1px solid #684359;
 }
 .stats b {
+  display: block;
   font: 400 1.65rem var(--display);
-  color: var(--gold);
+  color: var(--accent);
 }
 .stats > div:nth-child(2) {
   --accent: var(--pink);
@@ -226,17 +228,11 @@ h3 {
 .stats > div:nth-child(3) {
   --accent: var(--violet);
 }
-.stats b {
-  color: var(--accent);
-}
 .list a:hover,
 thead {
   background: #2b1d31;
 }
 
-.compact {
-  padding: 20px;
-}
 .blank {
   display: grid;
   justify-items: center;
