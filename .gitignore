@@ -12,6 +12,13 @@
 REFERENCES
 BUTCHER_INTEL_DEVELOPMENT_PLAN.md
 
+# Local Stage 00 documentation
+/AGENTS.md
+/docs/DEVELOPMENT_PLAN.md
+/docs/REQUIREMENTS.md
+/docs/SOURCES.md
+/docs/stages/Stage00_Report.md
+
 # testing
 /coverage
 
