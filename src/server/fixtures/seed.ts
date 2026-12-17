@@ -1,3 +1,4 @@
+import { fixturePublication } from "../collectors/fixtures";
 import { connectDatabase } from "../repositories/client";
 import { savePublication } from "../repositories/publications";
 import { loadFixtures } from "./loader";
@@ -11,41 +12,7 @@ export async function seedDemo(directory?: string) {
         await tx.source.upsert({ where: { type }, create: { type }, update: {} });
       }
       for (const item of publications) {
-        const {
-          source,
-          id,
-          url,
-          author,
-          title,
-          content,
-          availability,
-          publishedAt,
-          comments,
-          kind,
-          ref,
-        } = item;
-        await savePublication(tx, {
-          sourceType: source,
-          externalId: id,
-          origin: "fixture",
-          originalUrl: url,
-          canonicalUrl: url,
-          author,
-          title,
-          content,
-          availability,
-          publishedAt,
-          collectedAt: savedAt,
-          metadata: { synthetic: true, kind, reference: ref ?? null },
-          comments: comments.map((c) => ({
-            externalId: c.id,
-            url: url + "#" + c.id,
-            author: c.author,
-            text: c.text,
-            publishedAt: c.publishedAt,
-            collectedAt: savedAt,
-          })),
-        });
+        await savePublication(tx, fixturePublication(item, savedAt));
       }
     });
     return publications.length;
