@@ -109,6 +109,11 @@ export async function analyzePublications(
     string,
     {
       publicationId: string;
+      author: string | null;
+      title: string;
+      publishedAt: string | null;
+      kind: string;
+      origin: string;
       commentId: string | null;
       url: string;
       threadUrl: string | null;
@@ -124,6 +129,11 @@ export async function analyzePublications(
     const thread = z.object({ thread: z.url({ protocol: /^https?$/ }) }).safeParse(p.metadata);
     const base = {
       publicationId: p.id,
+      author: p.author,
+      title: p.title,
+      publishedAt: p.publishedAt?.toISOString() ?? null,
+      kind: kind(p),
+      origin: p.origin,
       threadUrl: thread.success ? thread.data.thread : null,
       sourceType: p.sourceType,
       availability: item?.availability ?? "title-only",
@@ -132,7 +142,14 @@ export async function analyzePublications(
     if (item) {
       items.push(item);
       hashes.push([p.contentHash, ...p.comments.slice(0, 8).map((c) => c.contentHash)]);
-      for (const c of p.comments) evidence.set(c.id, { ...base, commentId: c.id, url: c.url });
+      for (const c of p.comments)
+        evidence.set(c.id, {
+          ...base,
+          author: c.author,
+          publishedAt: c.publishedAt?.toISOString() ?? null,
+          commentId: c.id,
+          url: c.url,
+        });
     } else headlines.push(headline(p));
   }
   const result = items.length

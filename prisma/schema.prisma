@@ -19,6 +19,7 @@ model Source {
 }
 
 model Publication {
+  pending      Boolean              @default(true)
   id           String               @id @default(cuid())
   sourceType   String
   source       Source               @relation(fields: [sourceType], references: [type])
@@ -81,6 +82,7 @@ model OfficialFingerprint {
 }
 
 model CollectionRun {
+  scheduledDay String?
   id           String      @id @default(cuid())
   mode         String
   trigger      String
@@ -97,6 +99,7 @@ model CollectionRun {
   sources      SourceRun[]
   digests      Digest[]
 
+  @@unique([mode, scheduledDay])
   @@index([mode, status, requestedAt])
 }
 

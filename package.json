@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "collect": "tsx scripts/collect.ts",
+    "scheduler": "tsx scripts/scheduler.ts",
+    "demo": "tsx scripts/demo.ts",
     "prepare": "husky",
     "postinstall": "prisma generate",
     "db:setup": "tsx scripts/prepare-db.ts && prisma migrate deploy",
@@ -23,6 +26,7 @@
     "ipaddr.js": "2.5.0",
     "lucide-react": "1.93.0",
     "next": "16.5.2",
+    "node-cron": "4.6.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "0.0.1",
