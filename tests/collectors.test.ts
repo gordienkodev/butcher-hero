@@ -204,6 +204,16 @@ test("429 respects backoff and long Retry-After, no sensitive errors", async () 
   expect(JSON.stringify(denied)).not.toContain("secret");
 });
 
+test("тайм-аут источника ограничивает повторы и не сдвигает курсор", async () => {
+  const api = youtubeCollector("test", async () => ({ status: 408, body: "" }));
+  expect(await api.collect({ ...options, maxRequests: 2 })).toMatchObject({
+    status: "failed",
+    error: "TIMEOUT",
+    nextCursor: null,
+    counters: { requests: 2, retries: 1 },
+  });
+});
+
 test("YouTube keeps other videos after a forbidden comment request", async () => {
   const api = youtubeCollector("key", async (url) =>
     url.pathname.endsWith("/search")

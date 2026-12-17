@@ -99,6 +99,7 @@ const errors: Record<string, string> = {
   COLLECT_FAILED: "Ошибка сбора",
   TIMEOUT: "Превышено время ожидания",
   RATE_LIMITED: "Лимит запросов",
+  HTTP_429: "Лимит запросов",
   PIPELINE_FAILED: "Сбой обработки",
   INVALID_RESPONSE: "Некорректный ответ",
   MODEL_UNAVAILABLE: "Модель недоступна",

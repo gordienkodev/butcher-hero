@@ -53,6 +53,29 @@ function Progress({ run }: { run: Run }) {
     </div>
   );
 }
+export function DigestResult({ issue, run }: { issue?: Digest; run?: Run }) {
+  return (
+    <>
+      {run && run.id !== issue?.runId && (
+        <>
+          <Progress run={run} />
+          {issue && (
+            <p className="muted">Ниже показан сохранённый выпуск от {day(issue.dateKey)}.</p>
+          )}
+        </>
+      )}
+      {issue ? (
+        <Feed issue={issue} />
+      ) : (
+        <EmptyState>
+          {run
+            ? "Выпуск пока не сформирован."
+            : "Сбор публикаций не запускался. Запустите первый сбор."}
+        </EmptyState>
+      )}
+    </>
+  );
+}
 export function Dashboard() {
   const [snapshot, setSnapshot] = useState<{ issue?: Digest; run?: Run }>();
   const [version, refresh] = useState(0);
@@ -129,23 +152,7 @@ export function Dashboard() {
               <button onClick={retry}>Обновить</button>
             </div>
           )}
-          {run && run.id !== issue?.runId && (
-            <>
-              <Progress run={run} />
-              {issue && (
-                <p className="muted">Ниже показан сохранённый выпуск от {day(issue.dateKey)}.</p>
-              )}
-            </>
-          )}
-          {issue ? (
-            <Feed issue={issue} />
-          ) : (
-            <EmptyState>
-              {run
-                ? "Выпуск пока не сформирован."
-                : "Сбор публикаций не запускался. Запустите первый сбор."}
-            </EmptyState>
-          )}
+          <DigestResult issue={issue} run={run} />
         </>
       )}
     </>

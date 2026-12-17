@@ -9,6 +9,7 @@ import { processNext } from "../src/server/pipeline";
 async function main() {
   process.env.APP_MODE = "demo";
   process.env.NEXT_TELEMETRY_DISABLED = "1";
+  process.env.CHECKPOINT_DISABLE = "1";
   execFileSync(process.execPath, ["--import", "tsx", "scripts/prepare-db.ts"], {
     stdio: "inherit",
   });
@@ -42,6 +43,10 @@ async function main() {
   async function close(code: number) {
     if (closing) return;
     closing = true;
+    const stopped = new Promise<void>((resolve) => {
+      if (!worker.pid || worker.exitCode !== null || worker.signalCode !== null) resolve();
+      else worker.once("exit", () => resolve());
+    });
     if (worker.connected) worker.disconnect();
     server.close();
     server.closeAllConnections();
@@ -50,12 +55,11 @@ async function main() {
       process.exit(code);
     }, 5000);
     timer.unref();
-    await app.close();
-    if (worker.exitCode === null && worker.signalCode === null) worker.kill();
+    await Promise.all([app.close(), stopped]);
     process.exit(code);
   }
-  process.once("SIGINT", () => void close(0));
-  process.once("SIGTERM", () => void close(0));
+  process.on("SIGINT", () => void close(0));
+  process.on("SIGTERM", () => void close(0));
   process.once("disconnect", () => void close(0));
   worker.once("exit", () => void close(1));
   worker.once("error", () => void close(1));
