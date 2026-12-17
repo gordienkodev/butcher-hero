@@ -8,24 +8,25 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "Дайджест · Butcher Intel", template: "%s · Butcher Intel" },
 };
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ru">
-      <body className="md:grid md:min-h-screen md:grid-cols-[232px_1fr]">
-        <aside className="border-b border-slate-200 bg-white p-2 md:border-r md:border-b-0 md:p-4">
-          <div className="flex items-center gap-2 px-2 py-3 md:mb-6">
-            <span className="rounded-lg bg-blue-600 p-2 text-white">
-              <Layers size={20} aria-hidden />
+      <body>
+        <aside>
+          <div className="brand row">
+            <span className="symbol">
+              <Layers size={21} />
             </span>
-            <span className="text-lg font-bold tracking-tight">Butcher Intel</span>
+            Butcher Intel
           </div>
-          <Navigation />
+          <Suspense fallback={null}>
+            <Navigation />
+          </Suspense>
         </aside>
-        <main className="mx-auto w-full max-w-7xl px-4 py-8 md:p-10">
-          <div className="mb-6 flex h-6 items-center justify-between text-sm font-medium text-slate-600">
-            Butcher Hero
-            <Suspense fallback={null}>
+        <main>
+          <div className="spread context">
+            <strong>Butcher Hero</strong>
+            <Suspense fallback={<span className="muted">Определяем режим…</span>}>
               <Mode />
             </Suspense>
           </div>

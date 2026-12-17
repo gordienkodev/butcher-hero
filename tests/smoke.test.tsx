@@ -9,7 +9,8 @@ test("оболочка запускается без ключей и не зая
   expect(readConfig({})).toEqual({ mode: "demo" });
   const html = renderToStaticMarkup(<Home />);
   expect(html).toContain("Дайджест");
-  expect(html).toContain("Сбор публикаций не запускался");
+  expect(html).toContain("Загрузка данных");
+  expect(html).not.toContain("Новых публикаций нет");
 });
 
 test("demo не включает переданные ключи", () => {
