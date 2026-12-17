@@ -60,9 +60,9 @@ function Card({ topic, date }: { topic: Topic; date: string }) {
     ...topic.claims.map((p) => ({ ...p, label: claims[p.type] })),
   ];
   return (
-    <article className="panel stack">
+    <article className="panel stack topic" data-category={topic.category}>
       <div className="spread">
-        <span className="badge">{categories[topic.category]}</span>
+        <span className="label">{categories[topic.category]}</span>
         <span className="muted">{day(date)}</span>
       </div>
       <h2>{topic.titleRu}</h2>
@@ -203,9 +203,11 @@ export function Feed({ issue }: { issue: Digest }) {
           </div>
         </div>
       )}
-      {topics.map((t) => (
-        <Card topic={t} key={t.id} date={issue.dateKey} />
-      ))}
+      <div className="topics">
+        {topics.map((t) => (
+          <Card topic={t} key={t.id} date={issue.dateKey} />
+        ))}
+      </div>
       {!topics.length && (
         <EmptyState>
           {issue.topics.length ? (

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Layers } from "lucide-react";
+import Link from "next/link";
+import { Axe } from "lucide-react";
 import { Suspense } from "react";
 import { Navigation } from "@/components/layout/navigation";
 import { Mode } from "@/components/layout/mode";
@@ -12,26 +13,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ru">
       <body>
-        <aside>
-          <div className="brand row">
-            <span className="symbol">
-              <Layers size={21} />
+        <header className="top">
+          <Link className="brand row" href="/">
+            <Axe size={30} aria-hidden />
+            <span>
+              Butcher <em>Intel</em>
             </span>
-            Butcher Intel
-          </div>
+          </Link>
           <Suspense fallback={null}>
             <Navigation />
           </Suspense>
-        </aside>
-        <main>
-          <div className="spread context">
-            <strong>Butcher Hero</strong>
-            <Suspense fallback={<span className="muted">Определяем режим…</span>}>
-              <Mode />
-            </Suspense>
-          </div>
-          {children}
-        </main>
+          <Suspense fallback={<span className="muted">Определяем режим…</span>}>
+            <Mode />
+          </Suspense>
+        </header>
+        <main>{children}</main>
       </body>
     </html>
   );

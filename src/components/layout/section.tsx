@@ -25,8 +25,11 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="spread">
+    <header className="hero">
       <div>
+        <p className="label">
+          Butcher Hero <span aria-hidden>◆</span> Intel
+        </p>
         <h1>{title}</h1>
         {subtitle && <div className="muted row">{subtitle}</div>}
       </div>
