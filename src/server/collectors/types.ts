@@ -1,7 +1,7 @@
 export type SourceType = "reddit" | "youtube" | "twitter" | "web";
 export type Availability = "full" | "partial" | "title-only";
 export interface CollectOptions {
-  queries: string[];
+  queries?: string[];
   from: Date;
   until: Date;
   cursor?: string | null;

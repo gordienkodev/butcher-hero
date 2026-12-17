@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { load } from "cheerio";
 import { z } from "zod";
+import { canonicalUrl } from "../filters/normalize";
 import { collector, date, title } from "./core";
 import { allowedUrl, CollectionError, type Transport } from "./http";
 
@@ -47,9 +48,19 @@ export function webCollector(feeds: string[], send?: Transport) {
           const by =
             item.find("author > name").text() ||
             item.children("author,dc\\:creator").first().text();
-          const externalId = createHash("sha256").update(url.href).digest("hex");
+          const canonical = canonicalUrl(url.href);
+          const externalId = createHash("sha256").update(canonical).digest("hex");
           if (batch.seen.has(externalId)) continue;
-          const p = batch.live(externalId, url.href, name, by, published, summary, "article", true);
+          const p = batch.live(
+            externalId,
+            canonical,
+            name,
+            by,
+            published,
+            summary,
+            "article",
+            true,
+          );
           p.originalUrl = original;
           try {
             const doc = page(await batch.get(url));

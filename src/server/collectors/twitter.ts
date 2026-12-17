@@ -14,6 +14,7 @@ const response = z
           author_id: id.optional(),
           created_at: z.string().optional(),
           conversation_id: id.optional(),
+          referenced_tweets: z.array(z.object({ type: title, id })).optional(),
           note_tweet: z.object({ text: title }).optional(),
         }),
       )
@@ -38,7 +39,7 @@ export function twitterCollector(token?: string, send?: Transport, clock?: () =>
             query,
             start_time: new Date(start).toISOString(),
             end_time: batch.options.until.toISOString(),
-            "tweet.fields": "created_at,author_id,conversation_id,note_tweet",
+            "tweet.fields": "created_at,author_id,conversation_id,note_tweet,referenced_tweets",
             expansions: "author_id",
             "user.fields": "username",
             max_results: "100",
@@ -60,6 +61,8 @@ export function twitterCollector(token?: string, send?: Transport, clock?: () =>
               "discussion",
             );
             p.metadata.authorId = tweet.author_id ?? null;
+            p.metadata.repost =
+              tweet.referenced_tweets?.some((ref) => ref.type === "retweeted") ?? false;
             p.metadata.thread = base + (tweet.conversation_id ?? tweet.id);
             batch.add(p);
           }

@@ -1,10 +1,11 @@
 import { z } from "zod";
+import { searchQueries } from "../filters/game";
 import { CollectionError, http, request, type Transport } from "./http";
 import type { SourceCollector, SourceType, Publication, CollectResult } from "./types";
 
 const optionsSchema = z
   .object({
-    queries: z.array(z.string().trim().min(1).max(400)).min(1).max(20),
+    queries: z.array(z.string().trim().min(1).max(400)).min(1).max(20).default(searchQueries),
     from: z.date(),
     until: z.date(),
     cursor: z.iso.datetime().nullish(),

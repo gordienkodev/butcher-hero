@@ -60,14 +60,24 @@ model PublicationComment {
 }
 
 model ExcludedAccount {
-  id                        String  @id @default(cuid())
+  fingerprints              OfficialFingerprint[]
+  id                        String                @id @default(cuid())
   platform                  String
   normalizedAccountOrDomain String
   type                      String
   reason                    String
-  enabled                   Boolean @default(true)
+  enabled                   Boolean               @default(true)
 
   @@unique([platform, type, normalizedAccountOrDomain])
+}
+
+model OfficialFingerprint {
+  ruleId String
+  rule   ExcludedAccount @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+  origin String
+  hash   String
+
+  @@id([origin, hash, ruleId])
 }
 
 model CollectionRun {
